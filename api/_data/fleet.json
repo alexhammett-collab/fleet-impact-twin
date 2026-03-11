@@ -1,0 +1,58 @@
+{
+  "fleetSummary": {
+    "totalEngines": 2000,
+    "engineFamily": "Trent XWB",
+    "operators": 42,
+    "averageFlightHoursPerMonth": 350,
+    "averageCyclesPerMonth": 120
+  },
+  "configurations": [
+    { "id": "CFG-001", "name": "Trent XWB-84 Baseline", "engineCount": 220, "fadecVersion": "FADEC 4.2.1", "softwareBuild": "SW-2024-R3", "serviceBulletins": ["SB-72-0341", "SB-72-0355"] },
+    { "id": "CFG-002", "name": "Trent XWB-84 Enhanced EHM", "engineCount": 180, "fadecVersion": "FADEC 4.2.1", "softwareBuild": "SW-2024-R3-EHM", "serviceBulletins": ["SB-72-0341", "SB-72-0355", "SB-72-0361"] },
+    { "id": "CFG-003", "name": "Trent XWB-97 Baseline", "engineCount": 160, "fadecVersion": "FADEC 4.3.0", "softwareBuild": "SW-2024-R4", "serviceBulletins": ["SB-72-0341"] },
+    { "id": "CFG-004", "name": "Trent XWB-97 High-Thrust Variant", "engineCount": 140, "fadecVersion": "FADEC 4.3.0-HT", "softwareBuild": "SW-2024-R4-HT", "serviceBulletins": ["SB-72-0341", "SB-72-0370"] },
+    { "id": "CFG-005", "name": "Trent XWB-84 Retrofit A", "engineCount": 130, "fadecVersion": "FADEC 4.1.5", "softwareBuild": "SW-2023-R8", "serviceBulletins": ["SB-72-0320"] },
+    { "id": "CFG-006", "name": "Trent XWB-97 Long-Haul Optimised", "engineCount": 120, "fadecVersion": "FADEC 4.3.1", "softwareBuild": "SW-2024-R5-LH", "serviceBulletins": ["SB-72-0341", "SB-72-0380"] },
+    { "id": "CFG-007", "name": "Trent XWB-84 Short-Haul Config", "engineCount": 110, "fadecVersion": "FADEC 4.2.2-SH", "softwareBuild": "SW-2024-R3-SH", "serviceBulletins": ["SB-72-0355"] },
+    { "id": "CFG-008", "name": "Trent XWB-97 Desert Ops", "engineCount": 105, "fadecVersion": "FADEC 4.3.0-DO", "softwareBuild": "SW-2024-R4-DO", "serviceBulletins": ["SB-72-0341", "SB-72-0375"] },
+    { "id": "CFG-009", "name": "Trent XWB-84 Phase 2 Upgrade", "engineCount": 100, "fadecVersion": "FADEC 4.2.3", "softwareBuild": "SW-2025-R1", "serviceBulletins": ["SB-72-0341", "SB-72-0355", "SB-72-0390"] },
+    { "id": "CFG-010", "name": "Trent XWB-97 EHM Advanced", "engineCount": 95, "fadecVersion": "FADEC 4.3.2", "softwareBuild": "SW-2025-R1-EHM", "serviceBulletins": ["SB-72-0341", "SB-72-0361", "SB-72-0395"] },
+    { "id": "CFG-011", "name": "Trent XWB-84 Legacy", "engineCount": 90, "fadecVersion": "FADEC 4.0.9", "softwareBuild": "SW-2022-R6", "serviceBulletins": [] },
+    { "id": "CFG-012", "name": "Trent XWB-97 Freighter Variant", "engineCount": 150, "fadecVersion": "FADEC 4.3.0-FV", "softwareBuild": "SW-2024-R4-FV", "serviceBulletins": ["SB-72-0341", "SB-72-0360"] },
+    { "id": "CFG-013", "name": "Trent XWB-84 ETOPS Extended", "engineCount": 130, "fadecVersion": "FADEC 4.2.1-ET", "softwareBuild": "SW-2024-R3-ET", "serviceBulletins": ["SB-72-0341", "SB-72-0355"] },
+    { "id": "CFG-014", "name": "Trent XWB-97 Next-Gen Control", "engineCount": 85, "fadecVersion": "FADEC 5.0.0-beta", "softwareBuild": "SW-2025-R2-NGC", "serviceBulletins": ["SB-72-0341", "SB-72-0400"] },
+    { "id": "CFG-015", "name": "Trent XWB-84 Military Derivative", "engineCount": 85, "fadecVersion": "FADEC 4.2.1-MIL", "softwareBuild": "SW-2024-R3-MIL", "serviceBulletins": ["SB-72-0341"] }
+  ],
+  "operatingRegimes": [
+    {
+      "id": "REG-LH",
+      "name": "Long-Haul",
+      "description": "Predominantly long-haul routes > 6 hours, moderate climb/descent cycles, cruise-dominated thermal profile",
+      "engineCount": 800,
+      "avgFlightHours": 420,
+      "avgCycles": 60,
+      "thermalSeverity": 0.6,
+      "cyclicSeverity": 0.4
+    },
+    {
+      "id": "REG-SH",
+      "name": "Short-Haul Cycles",
+      "description": "High-cycle short-haul routes < 3 hours, frequent thermal transients, increased LCF exposure",
+      "engineCount": 700,
+      "avgFlightHours": 280,
+      "avgCycles": 180,
+      "thermalSeverity": 0.7,
+      "cyclicSeverity": 0.9
+    },
+    {
+      "id": "REG-HH",
+      "name": "Hot-and-High",
+      "description": "Operations from high-altitude, high-temperature airports (Middle East, South Asia). Elevated TGT margins consumed, accelerated thermal degradation",
+      "engineCount": 500,
+      "avgFlightHours": 340,
+      "avgCycles": 110,
+      "thermalSeverity": 0.95,
+      "cyclicSeverity": 0.65
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "scenarios": [
+    {
+      "id": "SCENARIO-A",
+      "name": "Reduce EGT Sensor False Positives",
+      "shortName": "False Positive Reduction",
+      "description": "Software update to EHM threshold logic reduces EGT sensor drift false positive rate by 40%. Applies adaptive filtering and improved sensor fusion to distinguish genuine EGT exceedances from sensor degradation artifacts.",
+      "category": "EHM Logic Update",
+      "diff": "--- a/ehm/egt_monitor.py\n+++ b/ehm/egt_monitor.py\n@@ -142,8 +142,14 @@ class EGTMonitor:\n     def evaluate_threshold(self, reading, history):\n-        if reading.egt > self.static_threshold:\n-            return Alert(severity='RED', code='EGT-EXCEED')\n+        # Apply adaptive filtering with sensor fusion\n+        filtered = self.adaptive_filter(reading, history, window=50)\n+        drift_score = self.sensor_drift_model.score(reading, filtered)\n+        if drift_score > 0.85:\n+            return Alert(severity='AMBER', code='EGT-SENSOR-DRIFT')\n+        if filtered.egt > self.dynamic_threshold(history):\n+            return Alert(severity='RED', code='EGT-EXCEED')\n+        return None",
+      "impactedFailureModes": [
+        { "failureModeId": "FM-001", "effect": "hazardRateMultiplier", "value": 0.60, "description": "Reduces false positive trigger rate by 40%" },
+        { "failureModeId": "FM-006", "effect": "hazardRateMultiplier", "value": 0.90, "description": "Minor improvement in vibration alert accuracy from shared filtering pipeline" }
+      ],
+      "impactedSubsystems": ["Engine Health Monitoring (EHM)"],
+      "impactedConfigurations": ["CFG-001", "CFG-002", "CFG-005", "CFG-007", "CFG-009", "CFG-011", "CFG-013"],
+      "expectedOutcome": "ETIA improvement through reduced unnecessary removals; fewer false shop visits",
+      "featureFlag": "EHM_ADAPTIVE_EGT_FILTER_V2",
+      "serviceBulletin": "SB-72-0410"
+    },
+    {
+      "id": "SCENARIO-B",
+      "name": "Improved Bearing Anomaly Detection",
+      "shortName": "Early Anomaly Detection",
+      "description": "Enhanced vibration analysis algorithm with machine-learning-assisted pattern recognition detects bearing distress 200-400 flight hours earlier. Enables planned removal before secondary damage, converting unscheduled events to scheduled maintenance.",
+      "category": "Predictive Maintenance Enhancement",
+      "diff": "--- a/ehm/vibration_analysis.py\n+++ b/ehm/vibration_analysis.py\n@@ -88,6 +88,18 @@ class VibrationAnalyser:\n     def analyse_spectrum(self, spectrum, engine_id):\n         peaks = self.extract_peaks(spectrum)\n-        if self.exceeds_broadband_limit(peaks):\n-            return MaintenanceAction('REMOVE', urgency='IMMEDIATE')\n+        # ML-assisted early detection\n+        features = self.extract_ml_features(spectrum, peaks)\n+        anomaly_score = self.bearing_model.predict(features)\n+        trend = self.trend_analyser.get_bearing_trend(engine_id)\n+        \n+        if anomaly_score > 0.92:\n+            return MaintenanceAction('REMOVE', urgency='IMMEDIATE')\n+        elif anomaly_score > 0.70 and trend.slope > 0.3:\n+            return MaintenanceAction('MONITOR_ENHANCED', urgency='NEXT_SHOP')\n+        elif anomaly_score > 0.50:\n+            return MaintenanceAction('WATCH', urgency='ROUTINE')\n+        return None",
+      "impactedFailureModes": [
+        { "failureModeId": "FM-003", "effect": "hazardRateMultiplier", "value": 0.55, "description": "Earlier detection converts 45% of unscheduled bearing removals to planned events" },
+        { "failureModeId": "FM-006", "effect": "hazardRateMultiplier", "value": 0.75, "description": "Improved vibration monitoring reduces threshold exceedance false alarms by 25%" },
+        { "failureModeId": "FM-005", "effect": "hazardRateMultiplier", "value": 0.85, "description": "Earlier bearing intervention prevents secondary oil system coking damage" }
+      ],
+      "impactedSubsystems": ["Bearings & Seals", "Engine Health Monitoring (EHM)", "Oil System"],
+      "impactedConfigurations": ["CFG-002", "CFG-003", "CFG-004", "CFG-006", "CFG-008", "CFG-010", "CFG-012", "CFG-014"],
+      "expectedOutcome": "Reduced AOG risk through earlier planned interventions; lower secondary damage costs",
+      "featureFlag": "EHM_ML_BEARING_DETECT_V1",
+      "serviceBulletin": "SB-72-0415"
+    },
+    {
+      "id": "SCENARIO-C",
+      "name": "FADEC Control Tuning for Hot-and-High",
+      "shortName": "Hot-and-High Optimisation",
+      "description": "Revised FADEC control schedules optimise turbine gas temperature margins and fuel flow profiles for hot-and-high operations. Reduces peak TGT by 8-12°C during take-off and climb, directly reducing HPT blade creep rate.",
+      "category": "FADEC Control Law Update",
+      "diff": "--- a/fadec/control_schedules.py\n+++ b/fadec/control_schedules.py\n@@ -201,9 +201,19 @@ class ThrustController:\n     def compute_fuel_flow(self, conditions, demand):\n-        tgt_limit = self.static_tgt_limit\n-        fuel_flow = self.base_schedule.interpolate(conditions)\n+        # Adaptive TGT management for hot-and-high\n+        ambient = conditions.oat, conditions.altitude\n+        if self.is_hot_and_high(ambient):\n+            tgt_limit = self.optimised_tgt_limit(ambient)\n+            fuel_flow = self.hh_schedule.interpolate(conditions)\n+            # Apply progressive derating\n+            derate = self.compute_adaptive_derate(ambient, demand)\n+            fuel_flow *= (1.0 - derate)\n+        else:\n+            tgt_limit = self.static_tgt_limit\n+            fuel_flow = self.base_schedule.interpolate(conditions)\n+\n         return self.apply_limits(fuel_flow, tgt_limit)",
+      "impactedFailureModes": [
+        { "failureModeId": "FM-002", "effect": "hazardRateMultiplier", "value": 0.65, "description": "35% reduction in HPT blade creep rate from lower peak TGT in hot-and-high ops" },
+        { "failureModeId": "FM-004", "effect": "hazardRateMultiplier", "value": 0.80, "description": "Smoother control schedules reduce FADEC oscillation probability by 20%" },
+        { "failureModeId": "FM-005", "effect": "hazardRateMultiplier", "value": 0.75, "description": "Lower thermal load reduces oil coking rate in hot-and-high regime" }
+      ],
+      "impactedSubsystems": ["Full Authority Digital Engine Control (FADEC)", "High-Pressure Turbine (HPT)", "Oil System"],
+      "impactedConfigurations": ["CFG-003", "CFG-004", "CFG-006", "CFG-008", "CFG-010", "CFG-012", "CFG-014", "CFG-015"],
+      "expectedOutcome": "Extended time on wing in hot-and-high fleet; reduced shop visit frequency; lower MRO costs",
+      "featureFlag": "FADEC_HH_OPTIMISED_SCHEDULE_V1",
+      "serviceBulletin": "SB-72-0420"
+    }
+  ]
+}

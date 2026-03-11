@@ -1,0 +1,112 @@
+{
+  "failureModes": [
+    {
+      "id": "FM-001",
+      "name": "EGT Sensor Drift – False Positive",
+      "subsystem": "Engine Health Monitoring (EHM)",
+      "description": "Exhaust Gas Temperature sensor readings drift outside tolerance, triggering false positive alerts and unnecessary unscheduled removals",
+      "baselineHazardRates": {
+        "REG-LH": 0.0008,
+        "REG-SH": 0.0012,
+        "REG-HH": 0.0018
+      },
+      "meanTimeBetweenEvents": { "REG-LH": 1250, "REG-SH": 833, "REG-HH": 556 },
+      "impactOnRemoval": 0.35,
+      "shopVisitCost": 180000,
+      "aogRisk": 0.15,
+      "degradationModel": "linear",
+      "weibullShape": 1.8,
+      "weibullScale": 5000
+    },
+    {
+      "id": "FM-002",
+      "name": "HPT Blade Creep & Wear",
+      "subsystem": "High-Pressure Turbine (HPT)",
+      "description": "Progressive creep and oxidation of high-pressure turbine blades, leading to performance deterioration and eventual blade release risk",
+      "baselineHazardRates": {
+        "REG-LH": 0.0004,
+        "REG-SH": 0.0006,
+        "REG-HH": 0.0014
+      },
+      "meanTimeBetweenEvents": { "REG-LH": 2500, "REG-SH": 1667, "REG-HH": 714 },
+      "impactOnRemoval": 0.25,
+      "shopVisitCost": 450000,
+      "aogRisk": 0.30,
+      "degradationModel": "exponential",
+      "weibullShape": 2.5,
+      "weibullScale": 8000
+    },
+    {
+      "id": "FM-003",
+      "name": "Bearing Distress – No. 4 Bearing",
+      "subsystem": "Bearings & Seals",
+      "description": "Spalling or cage fracture in the No. 4 bearing, detected via vibration and oil debris monitoring. Can progress to secondary damage if undetected",
+      "baselineHazardRates": {
+        "REG-LH": 0.0003,
+        "REG-SH": 0.0007,
+        "REG-HH": 0.0009
+      },
+      "meanTimeBetweenEvents": { "REG-LH": 3333, "REG-SH": 1429, "REG-HH": 1111 },
+      "impactOnRemoval": 0.20,
+      "shopVisitCost": 320000,
+      "aogRisk": 0.40,
+      "degradationModel": "step",
+      "weibullShape": 3.0,
+      "weibullScale": 10000
+    },
+    {
+      "id": "FM-004",
+      "name": "FADEC Control Loop Oscillation",
+      "subsystem": "Full Authority Digital Engine Control (FADEC)",
+      "description": "Fuel metering control loop exhibits limit-cycle oscillation under specific transient conditions, causing thrust variability and potential in-flight shutdown",
+      "baselineHazardRates": {
+        "REG-LH": 0.0002,
+        "REG-SH": 0.0005,
+        "REG-HH": 0.0004
+      },
+      "meanTimeBetweenEvents": { "REG-LH": 5000, "REG-SH": 2000, "REG-HH": 2500 },
+      "impactOnRemoval": 0.10,
+      "shopVisitCost": 95000,
+      "aogRisk": 0.50,
+      "degradationModel": "threshold",
+      "weibullShape": 1.2,
+      "weibullScale": 12000
+    },
+    {
+      "id": "FM-005",
+      "name": "Oil System Coking",
+      "subsystem": "Oil System",
+      "description": "Carbon deposit build-up in oil system scavenge lines and bearing chambers, reducing flow and increasing bearing cavity temperatures",
+      "baselineHazardRates": {
+        "REG-LH": 0.0005,
+        "REG-SH": 0.0004,
+        "REG-HH": 0.0012
+      },
+      "meanTimeBetweenEvents": { "REG-LH": 2000, "REG-SH": 2500, "REG-HH": 833 },
+      "impactOnRemoval": 0.15,
+      "shopVisitCost": 140000,
+      "aogRisk": 0.20,
+      "degradationModel": "linear",
+      "weibullShape": 2.0,
+      "weibullScale": 7000
+    },
+    {
+      "id": "FM-006",
+      "name": "Vibration Monitoring Threshold Exceedance",
+      "subsystem": "Engine Health Monitoring (EHM)",
+      "description": "Broadband vibration levels exceed monitoring thresholds due to rotor imbalance or blade damage, triggering removal action",
+      "baselineHazardRates": {
+        "REG-LH": 0.0006,
+        "REG-SH": 0.0010,
+        "REG-HH": 0.0008
+      },
+      "meanTimeBetweenEvents": { "REG-LH": 1667, "REG-SH": 1000, "REG-HH": 1250 },
+      "impactOnRemoval": 0.20,
+      "shopVisitCost": 210000,
+      "aogRisk": 0.25,
+      "degradationModel": "exponential",
+      "weibullShape": 2.2,
+      "weibullScale": 6000
+    }
+  ]
+}
